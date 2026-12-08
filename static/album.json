@@ -3545,20 +3545,9 @@
         },
         "lines": {
          "op": "set",
-         "base": 2,
+         "base": 1,
          "chains": [],
-         "masks": [
-          {
-           "source": "noise",
-           "depth": 1,
-           "threshold": 0,
-           "width": 1,
-           "curve": 0.2,
-           "invert": false,
-           "on": true,
-           "ripple": 0
-          }
-         ]
+         "masks": []
         },
         "angle": {
          "op": "set",
@@ -3577,6 +3566,23 @@
           },
           {
            "source": "unlock:angle",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        },
+        "length": {
+         "op": "set",
+         "base": 2,
+         "chains": [],
+         "masks": [
+          {
+           "source": "noise",
            "depth": 1,
            "threshold": 0,
            "width": 1,
@@ -3672,22 +3678,14 @@
           }
          },
          "chains": [],
-         "masks": [
-          {
-           "source": "unlock:angle",
-           "depth": 1,
-           "threshold": 0,
-           "width": 1,
-           "curve": 1,
-           "invert": false,
-           "on": true,
-           "ripple": 0
-          }
-         ]
+         "masks": []
         }
        },
        "stage": "bottom",
-       "muted": false
+       "muted": false,
+       "needs": [
+        "angle"
+       ]
       },
       {
        "id": "lmwqom4ybwbk",
@@ -3699,9 +3697,21 @@
        "params": {
         "length": {
          "op": "set",
-         "base": 4,
+         "base": 3,
          "chains": [],
-         "masks": []
+         "masks": [
+          {
+           "source": "done:hmwzv9ouauvx",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "add": false
+          }
+         ]
         }
        },
        "stage": "bottom",
@@ -4078,7 +4088,7 @@
       },
       {
        "id": "hmwqotkivw4x",
-       "name": "hotspot",
+       "name": "bottom, top left",
        "region": {
         "map": "...........\n.####......\n.####......\n.####......\n.####......\n...........\n...........\n...........\n...........\n...........\n..........."
        },
@@ -4093,7 +4103,7 @@
       },
       {
        "id": "hmwzv9ouauvx",
-       "name": "hotspot",
+       "name": "bottom, bottom left",
        "region": {
         "map": "...........\n...........\n...........\n...........\n...........\n...........\n.####......\n.####......\n.####......\n.####......\n..........."
        },
@@ -4104,11 +4114,14 @@
          "unlock": "length"
         }
        ],
-       "stage": "bottom"
+       "stage": "bottom",
+       "after": [
+        "hmwqotkivw4x"
+       ]
       },
       {
        "id": "hmwqo9iysf5b",
-       "name": "hotspot",
+       "name": "bottom, top right",
        "region": {
         "map": "...........\n......####.\n......####.\n......####.\n......####.\n...........\n...........\n...........\n...........\n...........\n..........."
        },
@@ -4121,7 +4134,10 @@
          "stage": "foyer"
         }
        ],
-       "stage": "bottom"
+       "stage": "bottom",
+       "after": [
+        "hmwzv9ouauvx"
+       ]
       },
       {
        "id": "hmwsot91v4kr",
