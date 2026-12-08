@@ -3927,6 +3927,44 @@
         }
        },
        "stage": "top"
+      },
+      {
+       "id": "lmxfcvo6m8io",
+       "name": "layer",
+       "region": {
+        "map": ".......###.\n.......###.\n.......###.\n.......###.\n.......###.\n.......#.#.\n.......###.\n.......###.\n........#..\n........#..\n........#.."
+       },
+       "kind": "cells",
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 0,
+         "chains": [],
+         "masks": [
+          {
+           "source": "unlock:angle",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          },
+          {
+           "source": "done:hmwsot91v4kr",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        }
+       },
+       "stage": "left"
       }
      ],
      "hotspots": [
@@ -4089,11 +4127,7 @@
        },
        "needs": [],
        "on": "tap",
-       "then": [
-        {
-         "stage": "foyer"
-        }
-       ],
+       "then": [],
        "stage": "left",
        "after": [
         "hmwptsxdnjjg"
@@ -4169,6 +4203,17 @@
         }
        ],
        "stage": "top"
+      },
+      {
+       "id": "hmxfcv735r5m",
+       "name": "hotspot",
+       "region": {
+        "map": "...........\n...........\n...........\n.......###.\n.......###.\n.......###.\n.......###.\n.......###.\n...........\n...........\n..........."
+       },
+       "needs": [],
+       "on": "tap",
+       "then": [],
+       "stage": "left"
       }
      ],
      "unlock_delays": {
