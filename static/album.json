@@ -3522,6 +3522,16 @@
            "invert": false,
            "on": true,
            "ripple": 0
+          },
+          {
+           "source": "done:hmwptsxdnjjg",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
           }
          ]
         }
@@ -4058,9 +4068,9 @@
       },
       {
        "id": "hmwptsxdnjjg",
-       "name": "hotspot",
+       "name": "left, line",
        "region": {
-        "map": "...........\n...........\n...........\n...........\n.....#.....\n.....#.....\n.....#.....\n.....#.....\n.....#.....\n...........\n..........."
+        "map": "...........\n...........\n.....#.....\n.....#.....\n.....#.....\n.....#.....\n.....#.....\n.....#.....\n.....#.....\n...........\n..........."
        },
        "needs": [],
        "on": "outline",
@@ -4073,7 +4083,7 @@
       },
       {
        "id": "hmwpuoo44hoe",
-       "name": "hotspot",
+       "name": "left, rectangle",
        "region": {
         "map": "...........\n...........\n...........\n.###.......\n.###.......\n.###.......\n.###.......\n.###.......\n...........\n...........\n..........."
        },
@@ -4084,7 +4094,10 @@
          "stage": "foyer"
         }
        ],
-       "stage": "left"
+       "stage": "left",
+       "after": [
+        "hmwptsxdnjjg"
+       ]
       },
       {
        "id": "hmwqotkivw4x",
