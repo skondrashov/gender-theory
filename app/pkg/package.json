@@ -1,9 +1,9 @@
 {
   "name": "gender-theory",
   "collaborators": [
-    "You <you@example.com>"
+    "Sasha Kondrashov"
   ],
-  "description": "template repository to run nannou app both in native app and web browser.",
+  "description": "gender-theory: a generative audiovisual album in the browser (nannou + wasm)",
   "version": "0.0.1",
   "files": [
     "gender_bg.wasm",
