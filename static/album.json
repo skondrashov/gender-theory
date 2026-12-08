@@ -2933,7 +2933,7 @@
        },
        "kind": "text",
        "params": {
-        "text": "tap/\nclick",
+        "text": "tap/\nclick\n(sound on!)",
         "hotspot": "",
         "align": "left",
         "lead": 1,
@@ -3231,14 +3231,14 @@
        "params": {
         "brightness": {
          "op": "multiply",
-         "base": 0,
+         "base": 1,
          "chains": [
           {
            "source": "pulse",
-           "depth": 1,
+           "depth": -1,
            "threshold": 0,
            "width": 1,
-           "curve": 0.1,
+           "curve": 1,
            "invert": false,
            "on": true,
            "every": 4,
@@ -3600,7 +3600,7 @@
        "params": {
         "length": {
          "op": "multiply",
-         "base": 2,
+         "base": 0.5,
          "chains": [
           {
            "source": "beat",
@@ -3628,43 +3628,7 @@
         }
        },
        "stage": "bottom",
-       "muted": false
-      },
-      {
-       "id": "lmwqo14s64p0",
-       "name": "vertices",
-       "region": {
-        "map": "...........\n...........\n...........\n...........\n...........\n...........\n......#..#.\n...........\n...........\n......#..#.\n..........."
-       },
-       "kind": "cells",
-       "params": {
-        "angle": {
-         "op": "set",
-         "base": {
-          "map": "...........\n...........\n...........\n...........\n...........\n...........\n......→..↓.\n...........\n...........\n......↑..←.\n...........",
-          "legend": {
-           "→": 0,
-           "↗": 45,
-           "↑": 90,
-           "↖": 135,
-           "←": 180,
-           "↙": 225,
-           "↓": 270,
-           "↘": 315
-          }
-         },
-         "chains": [],
-         "masks": []
-        },
-        "length": {
-         "op": "multiply",
-         "base": 0.5,
-         "chains": [],
-         "masks": []
-        }
-       },
-       "stage": "bottom",
-       "muted": false
+       "muted": true
       },
       {
        "id": "lmwqoncu7anp",
@@ -3685,16 +3649,57 @@
        "muted": false
       },
       {
+       "id": "lmwqo14s64p0",
+       "name": "vertices",
+       "region": {
+        "map": "...........\n......#..#.\n...........\n...........\n......#..#.\n...........\n...........\n...........\n...........\n...........\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": {
+          "map": "...........\n......→..↓.\n...........\n...........\n......↑..←.\n...........\n......→..↓.\n...........\n...........\n......↑..←.\n...........",
+          "legend": {
+           "→": 0,
+           "↗": 45,
+           "↑": 90,
+           "↖": 135,
+           "←": 180,
+           "↙": 225,
+           "↓": 270,
+           "↘": 315
+          }
+         },
+         "chains": [],
+         "masks": [
+          {
+           "source": "unlock:angle",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        }
+       },
+       "stage": "bottom",
+       "muted": false
+      },
+      {
        "id": "lmwqom4ybwbk",
        "name": "vertex length",
        "region": {
-        "map": "...........\n...........\n...........\n...........\n...........\n...........\n......#..#.\n...........\n...........\n......#..#.\n..........."
+        "map": "...........\n......#..#.\n...........\n...........\n......#..#.\n...........\n...........\n...........\n...........\n...........\n..........."
        },
        "kind": "cells",
        "params": {
         "length": {
          "op": "set",
-         "base": 3,
+         "base": 4,
          "chains": [],
          "masks": []
         }
@@ -3802,6 +3807,106 @@
         "glow",
         "lines"
        ]
+      },
+      {
+       "id": "lmwzvbah3t7t",
+       "name": "layer",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n...........\n.#..#......\n...........\n...........\n.#..#......\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": {
+          "map": "...........\n...........\n...........\n...........\n...........\n...........\n.→..↓......\n...........\n...........\n.↑..←......\n...........",
+          "legend": {
+           "→": 0,
+           "↗": 45,
+           "↑": 90,
+           "↖": 135,
+           "←": 180,
+           "↙": 225,
+           "↓": 270,
+           "↘": 315
+          }
+         },
+         "chains": [],
+         "masks": [
+          {
+           "source": "unlock:angle",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        },
+        "length": {
+         "op": "set",
+         "base": 3,
+         "chains": [],
+         "masks": []
+        }
+       },
+       "stage": "bottom"
+      },
+      {
+       "id": "lmwzvtt4gcdw",
+       "name": "layer",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "brightness": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        }
+       },
+       "stage": "foyer",
+       "needs": [
+        "dots"
+       ]
+      },
+      {
+       "id": "lmx9x4sdcmab",
+       "name": "layer",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "lines": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        },
+        "angle": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "bar.phase",
+           "depth": 360,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ],
+         "masks": []
+        }
+       },
+       "stage": "top"
       }
      ],
      "hotspots": [
@@ -3987,10 +4092,25 @@
        "stage": "bottom"
       },
       {
+       "id": "hmwzv9ouauvx",
+       "name": "hotspot",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n...........\n.####......\n.####......\n.####......\n.####......\n..........."
+       },
+       "needs": [],
+       "on": "tap",
+       "then": [
+        {
+         "unlock": "length"
+        }
+       ],
+       "stage": "bottom"
+      },
+      {
        "id": "hmwqo9iysf5b",
        "name": "hotspot",
        "region": {
-        "map": "...........\n...........\n...........\n...........\n...........\n...........\n......####.\n......####.\n......####.\n......####.\n..........."
+        "map": "...........\n......####.\n......####.\n......####.\n......####.\n...........\n...........\n...........\n...........\n...........\n..........."
        },
        "needs": [
         "lines"
@@ -4034,23 +4154,10 @@
      ],
      "loop": 16,
      "stages": [
-      "bars"
+      "bars",
+      "labyrinth"
      ],
      "layers": [
-      {
-       "id": "lmws95glrggr",
-       "name": "field",
-       "region": {},
-       "kind": "cells",
-       "params": {
-        "brightness": {
-         "op": "set",
-         "base": 1,
-         "chains": [],
-         "masks": []
-        }
-       }
-      },
       {
        "id": "lmwsplmekb62",
        "name": "turning bars",
@@ -6960,6 +7067,16 @@
              }
             }
            }
+          },
+          {
+           "source": "done:hmwsplmejdf2",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
           }
          ]
         }
@@ -6997,6 +7114,16 @@
              }
             }
            }
+          },
+          {
+           "source": "done:hmwsplmejdf2",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": true,
+           "on": true,
+           "ripple": 0
           }
          ]
         }
@@ -7020,6 +7147,3022 @@
         }
        },
        "stage": "bars"
+      },
+      {
+       "id": "lmx12isju86r",
+       "name": "turning bars",
+       "stage": "labyrinth",
+       "region": {
+        "map": "###########\n###########\n###########\n###########\n###########\n###########\n###########\n###########\n###########\n###########\n###########"
+       },
+       "kind": "cells",
+       "params": {
+        "brightness": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        },
+        "lines": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        },
+        "angle": {
+         "op": "set",
+         "base": {
+          "map": "→→→→→→→→→→→\n←←←←←←←←←←←\n→→→→→→→→→→→\n←←←←←←←←←←←\n→→→→→→→→→→→\n←←←←←←←←←←←\n→→→→→→→→→→→\n←←←←←←←←←←←\n→→→→→→→→→→→\n←←←←←←←←←←←\n→→→→→→→→→→→",
+          "legend": {
+           "→": 0,
+           "↗": 45,
+           "↑": 90,
+           "↖": 135,
+           "←": 180,
+           "↙": 225,
+           "↓": 270,
+           "↘": 315
+          }
+         },
+         "chains": [],
+         "masks": []
+        }
+       },
+       "muted": false,
+       "group": "bars"
+      },
+      {
+       "id": "lmx12isju8s6",
+       "name": "bounce even rows",
+       "region": {
+        "rows": [
+         2,
+         0
+        ]
+       },
+       "kind": "cells",
+       "params": {
+        "brightness": {
+         "op": "set",
+         "base": 0.9,
+         "chains": [],
+         "masks": []
+        },
+        "dots": {
+         "op": "set",
+         "base": 0.667,
+         "chains": [],
+         "masks": []
+        },
+        "lines": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        },
+        "angle": {
+         "op": "set",
+         "base": 0,
+         "chains": [],
+         "masks": []
+        },
+        "length": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.25,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.5,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.75,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          }
+         ],
+         "masks": []
+        }
+       },
+       "group": "bars",
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isjuaua",
+       "name": "bounce odd rows",
+       "region": {
+        "rows": [
+         2,
+         1
+        ]
+       },
+       "kind": "cells",
+       "params": {
+        "brightness": {
+         "op": "set",
+         "base": 0.9,
+         "chains": [],
+         "masks": []
+        },
+        "dots": {
+         "op": "set",
+         "base": 0.667,
+         "chains": [],
+         "masks": []
+        },
+        "lines": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        },
+        "angle": {
+         "op": "set",
+         "base": 180,
+         "chains": [],
+         "masks": []
+        },
+        "length": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.25,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.5,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.75,
+                "width": 0.25,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 4,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          }
+         ],
+         "masks": []
+        }
+       },
+       "group": "bars",
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isjud1x",
+       "name": "pinwheel even rows, even columns",
+       "region": {
+        "rows": [
+         2,
+         0
+        ],
+        "cols": [
+         2,
+         0
+        ]
+       },
+       "kind": "cells",
+       "needs": [
+        "angle"
+       ],
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.125,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.375,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.375,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.625,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.75,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.875,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          }
+         ],
+         "masks": []
+        },
+        "length": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.25,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.5,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.75,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          }
+         ],
+         "masks": []
+        }
+       },
+       "group": "bars",
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isjuttc",
+       "name": "pinwheel even rows, odd columns",
+       "region": {
+        "rows": [
+         2,
+         0
+        ],
+        "cols": [
+         2,
+         1
+        ]
+       },
+       "kind": "cells",
+       "needs": [
+        "angle"
+       ],
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.125,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.375,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.375,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.625,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.75,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.875,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          }
+         ],
+         "masks": []
+        },
+        "length": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.25,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.5,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.75,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          }
+         ],
+         "masks": []
+        }
+       },
+       "group": "bars",
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isjunj8",
+       "name": "pinwheel odd rows, even columns",
+       "region": {
+        "rows": [
+         2,
+         1
+        ],
+        "cols": [
+         2,
+         0
+        ]
+       },
+       "kind": "cells",
+       "needs": [
+        "angle"
+       ],
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 180,
+         "chains": [
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.125,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.375,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.375,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.625,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.75,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": 90,
+           "threshold": 0.875,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          }
+         ],
+         "masks": []
+        },
+        "length": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.25,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.5,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.75,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          }
+         ],
+         "masks": []
+        }
+       },
+       "group": "bars",
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isjur38",
+       "name": "pinwheel odd rows, odd columns",
+       "region": {
+        "rows": [
+         2,
+         1
+        ],
+        "cols": [
+         2,
+         1
+        ]
+       },
+       "kind": "cells",
+       "needs": [
+        "angle"
+       ],
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 180,
+         "chains": [
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.125,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.375,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.375,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.625,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -180,
+           "threshold": 0.75,
+           "width": 0.0002,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          },
+          {
+           "source": "bar.phase",
+           "depth": -90,
+           "threshold": 0.875,
+           "width": 0.03125,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 8,
+           "offset": 0
+          }
+         ],
+         "masks": []
+        },
+        "length": {
+         "op": "set",
+         "base": 0,
+         "chains": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.125,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.125,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.25,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.375,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.375,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.25,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.5,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.625,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.625,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.75,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.5,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "position",
+           "depth": -1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0,
+           "field": {
+            "fn": "curtain",
+            "params": {
+             "offset": {
+              "base": 5.75,
+              "chains": [
+               {
+                "source": "bar.phase",
+                "depth": -11.5,
+                "threshold": 0.875,
+                "width": 0.0002,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               },
+               {
+                "source": "bar.phase",
+                "depth": 11.5,
+                "threshold": 0.875,
+                "width": 0.125,
+                "curve": 0,
+                "invert": false,
+                "on": true,
+                "ripple": 0,
+                "every": 8,
+                "offset": 0
+               }
+              ]
+             },
+             "edge": {
+              "base": 1.5,
+              "chains": []
+             },
+             "turn": {
+              "base": 0.75,
+              "chains": []
+             },
+             "x": {
+              "base": 0,
+              "chains": []
+             },
+             "y": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          }
+         ],
+         "masks": []
+        }
+       },
+       "group": "bars",
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isjuwoy",
+       "name": "frozen vertical",
+       "group": "bars",
+       "stage": "labyrinth",
+       "region": {},
+       "kind": "cells",
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 90,
+         "chains": [],
+         "masks": [
+          {
+           "source": "done:hmx12isjuhdk",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0
+          }
+         ]
+        },
+        "length": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": [
+          {
+           "source": "done:hmx12isjuhdk",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "lmx12isju1dq",
+       "name": "where the vertical line goes",
+       "group": "bars",
+       "stage": "labyrinth",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n........#..\n........#..\n........#..\n........#..\n........#..\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "lines": {
+         "op": "multiply",
+         "base": 0,
+         "chains": [],
+         "masks": [
+          {
+           "source": "done:hmx12isjuhdk",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 0,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "every": 1,
+           "offset": 0
+          }
+         ]
+        }
+       }
+      },
+      {
+       "id": "lmx12isju9fp",
+       "name": "horizontal hotspot",
+       "region": {
+        "map": "...........\n...........\n.#####.....\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "lines": {
+         "op": "set",
+         "base": 0,
+         "chains": [],
+         "masks": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0,
+           "field": {
+            "fn": "along",
+            "params": {
+             "direction": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "done:hmx12isjuhdk",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        }
+       },
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmx12isju4q4",
+       "name": "vertical hotspot",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n........#..\n........#..\n........#..\n........#..\n........#..\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "lines": {
+         "op": "set",
+         "base": 0,
+         "chains": [],
+         "masks": [
+          {
+           "source": "position",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": true,
+           "on": true,
+           "ripple": 0,
+           "field": {
+            "fn": "along",
+            "params": {
+             "direction": {
+              "base": 0,
+              "chains": []
+             }
+            }
+           }
+          },
+          {
+           "source": "done:hmx12isjuhdk",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": true,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        }
+       },
+       "stage": "labyrinth",
+       "muted": false
+      },
+      {
+       "id": "lmx12isjuosg",
+       "name": "foyer",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n...........\n...........\n.###.......\n.###.......\n.###.......\n..........."
+       },
+       "kind": "cells",
+       "params": {
+        "dots": {
+         "op": "set",
+         "base": 0,
+         "chains": [],
+         "masks": []
+        }
+       },
+       "stage": "labyrinth"
+      },
+      {
+       "id": "lmws95glrggr",
+       "name": "field",
+       "region": {},
+       "kind": "cells",
+       "params": {
+        "angle": {
+         "op": "set",
+         "base": 0,
+         "chains": [],
+         "masks": [
+          {
+           "source": "done:hmwsplmejagn",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
+        }
+       },
+       "stage": "labyrinth"
       }
      ],
      "hotspots": [
@@ -7063,17 +10206,66 @@
        "on": "outline",
        "then": [
         {
-         "unlock": "angle"
+         "stage": "labyrinth"
         }
        ],
        "stage": "bars",
        "after": [
         "hmwsplmejdf2"
        ]
+      },
+      {
+       "id": "hmx12isjuvsy",
+       "name": "foyer",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n...........\n...........\n.###.......\n.###.......\n.###.......\n..........."
+       },
+       "needs": [],
+       "on": "tap",
+       "then": [
+        {
+         "go": "foyer"
+        }
+       ],
+       "stage": "labyrinth"
+      },
+      {
+       "id": "hmx12isjuhdk",
+       "name": "horizontal",
+       "region": {
+        "map": "...........\n...........\n.#####.....\n...........\n...........\n...........\n...........\n...........\n...........\n...........\n..........."
+       },
+       "needs": [],
+       "on": "outline",
+       "then": [
+        {
+         "unlock": "glow"
+        }
+       ],
+       "stage": "labyrinth"
+      },
+      {
+       "id": "hmx12isju41n",
+       "name": "vertical",
+       "region": {
+        "map": "...........\n...........\n...........\n...........\n...........\n........#..\n........#..\n........#..\n........#..\n........#..\n..........."
+       },
+       "needs": [],
+       "on": "outline",
+       "then": [
+        {
+         "stage": "labyrinth"
+        }
+       ],
+       "stage": "labyrinth",
+       "after": [
+        "hmx12isjuhdk"
+       ]
       }
      ],
      "unlock_delays": {
-      "bars": 1
+      "bars": 1,
+      "labyrinth": 1
      }
     },
     {
@@ -7206,7 +10398,7 @@
          "masks": []
         }
        },
-       "muted": true
+       "muted": false
       },
       {
        "id": "lmwzubgdoa4l",
@@ -7322,10 +10514,21 @@
        "kind": "cells",
        "params": {
         "angle": {
-         "op": "set",
+         "op": "add",
          "base": 0,
          "chains": [],
-         "masks": []
+         "masks": [
+          {
+           "source": "distance",
+           "depth": 1,
+           "threshold": 0,
+           "width": 1,
+           "curve": 1,
+           "invert": false,
+           "on": true,
+           "ripple": 0
+          }
+         ]
         }
        }
       }
@@ -7342,6 +10545,58 @@
        "then": []
       }
      ]
+    },
+    {
+     "id": "sine/5",
+     "bars": [
+      64,
+      80
+     ],
+     "loop": 64,
+     "stages": [],
+     "layers": [
+      {
+       "id": "lmwzunfh11kq",
+       "name": "field",
+       "region": {},
+       "kind": "cells",
+       "params": {
+        "brightness": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        }
+       }
+      }
+     ],
+     "hotspots": []
+    },
+    {
+     "id": "sine/6",
+     "bars": [
+      80,
+      85
+     ],
+     "loop": 80,
+     "stages": [],
+     "layers": [
+      {
+       "id": "lmwzuo7oxa8c",
+       "name": "field",
+       "region": {},
+       "kind": "cells",
+       "params": {
+        "brightness": {
+         "op": "set",
+         "base": 1,
+         "chains": [],
+         "masks": []
+        }
+       }
+      }
+     ],
+     "hotspots": []
     }
    ]
   },
