@@ -1520,9 +1520,11 @@ function hotspotInspector(h) {
     row('after', ...scene().hotspots.filter((o) => o !== h).map((o) => el('label', {}, el('input', { type: 'checkbox', ...((h.after || []).includes(o.id) ? { checked: '' } : {}), onchange: (e) => {
       snapshotForUndo(); h.after = scene().hotspots.filter((x) => x !== h && (x === o ? e.target.checked : (h.after || []).includes(x.id))).map((x) => x.id); if (!h.after.length) delete h.after; commit({ silent: true });
     } }), o.name || o.id)),
-      el('label', { title: 'tick: as if the player had just drawn or tapped it — its then happens and done:<it> starts its wave; untick: not done after all' },
-        el('input', { type: 'checkbox', 'data-done': scene().hotspots.indexOf(h), ...((st.done || [])[scene().hotspots.indexOf(h)] ? { checked: '' } : {}), onchange: (e) => send(JSON.stringify(e.target.checked ? { done: scene().hotspots.indexOf(h) } : { undone: scene().hotspots.indexOf(h) })) }), 'done'),
       el('span', { class: 'doc' }, 'shows once these are done, this visit of the scene')),
+    // a live switch on the running engine, not saved: this hotspot's done state
+    row('done now', el('label', { title: 'tick: as if the player had just drawn or tapped it — its then happens, done:<it> starts its wave, hotspots after it show; untick: not done after all. Live in the engine, nothing saved' },
+      el('input', { type: 'checkbox', 'data-done': scene().hotspots.indexOf(h), ...((st.done || [])[scene().hotspots.indexOf(h)] ? { checked: '' } : {}), onchange: (e) => send(JSON.stringify(e.target.checked ? { done: scene().hotspots.indexOf(h) } : { undone: scene().hotspots.indexOf(h) })) }), 'done'),
+      el('span', { class: 'doc' }, 'test it: as if the player had just done it (also ticks when they do)')),
     el('fieldset', {}, el('legend', {}, 'then'), actions,
       el('div', { class: 'doc' }, 'an unlock never moves you; a spent unlock hotspot disappears, so a second hotspot on the same cells that needs it can be the door. Nothing here: a trigger — done when drawn, then gone; done:<it> is a wave from it, one cell per `every` beats')),
   ];
