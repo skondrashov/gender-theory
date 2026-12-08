@@ -67,6 +67,10 @@ pub struct Hotspot {
 	/// Hotspots of the scene (their tags) that must be done first — an order inside the scene,
 	/// for this visit only (owner, 2026-11-23: drawing the horizontal line "unlocks" the vertical).
 	pub after: &'static [u8],
+	/// Something in the scene waits for this one to be done — a hotspot `after` it, or a layer
+	/// with a `done:<it>` source. Then a spent unlock hotspot stays until it is done this visit
+	/// (owner, 2026-12-08: "make hotspots remain as long as anything depends on them being done").
+	pub wanted: bool,
 }
 
 impl Hotspot {

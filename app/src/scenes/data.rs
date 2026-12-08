@@ -1519,6 +1519,8 @@ pub fn install(json: &str) -> Result<usize, String> {
 			// Rooms are the album's scenes in order: this one's number, for its exits' names.
 			let room = scenes.len();
 			let mut layers = vec![];
+			// every `done:<id>` any layer of the scene reads, to know which hotspots something waits on
+			let done_sources: String = scene.layers.iter().map(|layer| serde_json::to_string(&layer.params).unwrap_or_default()).collect::<Vec<_>>().join(" ");
 			for layer in scene.layers {
 				let kind = parse_kind(&layer.kind, &layer.params)
 					.map_err(|e| format!("{} layer {:?}: {e}", scene.id, layer.name))?;
@@ -1562,6 +1564,8 @@ pub fn install(json: &str) -> Result<usize, String> {
 			let tags: Vec<(String, u8)> = scene.hotspots.iter().enumerate().map(|(k, h)| (h.id.clone(), k as u8)).collect();
 			for hotspot in &scene.hotspots {
 				let tag = hotspots.len() as u8;
+				let wanted = scene.hotspots.iter().any(|other| other.after.iter().any(|id| id == &hotspot.id))
+					|| done_sources.contains(&format!("\"done:{}\"", hotspot.id));
 				let region: &'static Region = leak(if hotspot.region.is_unset() {
 					Region {
 						rect: hotspot.rect,
@@ -1621,6 +1625,7 @@ pub fn install(json: &str) -> Result<usize, String> {
 					tag,
 					stage: stage_index(&hotspot.stage),
 					after,
+					wanted,
 				});
 			}
 			let data: &'static DataScene = leak(DataScene {

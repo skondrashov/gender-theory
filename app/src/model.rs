@@ -554,7 +554,8 @@ impl Model {
 			&& !(self.done_at(hotspot.tag).is_some() && matches!(hotspot.then, Action::All(list) if list.is_empty()))
 			// in a stage that delays its unlocks, one that needs any waits for them
 			&& (hotspot.needs == NONE || self.hold_in() >= 1.0)
-			&& !hotspot.then.spent(self.unlocks)
+			// a spent unlock hotspot is gone — unless something waits for it to be done and it isn't yet
+			&& (!hotspot.then.spent(self.unlocks) || (hotspot.wanted && self.done_at(hotspot.tag).is_none()))
 	}
 
 	/// The viewed scene's hotspots the player can see.
