@@ -34,7 +34,6 @@ let ti = 0;                // index of the track being edited
 let si = 0;                // index of the scene being edited (its layers and hotspots are shown)
 let stageFilter = '';      // the stage on view: the lists show only its layers and hotspots (and the stageless)
 let viewStage = null;      // a stage of the edited scene picked in the scene list (by name); null: the playing one, or the first
-let lastStages = '';
 let sel = null;            // {type: 'scene'|'layer'|'hotspot'|'band', index} | {type: 'group', index: name}
 const collapsed = new Set(); // layer groups folded in the list, as "scene id|group"
 let st = {};               // last state from the app
@@ -78,48 +77,9 @@ function fitScene(s, oldBars) {
   }
 }
 
-// Older files. A chain's `delay` is `ripple` since 2026-11-21 (the engine reads both; the
-// editor writes the new name). Since 2026-11-22 (`version` 2) the unlocks come in set/move
-// pairs and what "angle" unlocked — the angle's motion — is `rotation`: hotspots that grant
-// or need it and masks on it are renamed; a file's own "angle" means setting the angle now.
-// Since 2026-11-23 (`version` 3) there is no hole kind: a hole becomes a cells layer that
-// multiplies lines (and rings, and brightness if it took the dots) by 0, masked on its hotspot
-// and, for a wide or tall one, on `along` the lines it cut. Since 2026-11-23 too (`version` 4)
-// one unlock turns the lines: `angle` moves the angle row (base free) and `rotation` is the
-// ring's again — grants, needs and masks on "rotation" meant the lines and become "angle".
-function migrate(album) {
-  const holeToCells = (l) => {
-    const q = l.params || {};
-    const mask = (extra) => ({ source: 'hotspot', depth: 1, threshold: 0, width: 1, curve: 0, invert: false, on: true, ripple: 0, every: 1, offset: 0, ...extra });
-    const masks = q.hotspot ? [mask({ source: 'hotspot:' + q.hotspot })] : [];
-    const rows = (l.region?.map || '').split('\n'), lit = rows.map((r) => (r.match(/#/g) || []).length);
-    const h = lit.filter(Boolean).length, w = Math.max(0, ...lit);
-    const dir = q.direction === 'horizontal' ? 0 : q.direction === 'vertical' ? 90 : q.direction === 'any' ? null : w > h ? 0 : h > w ? 90 : null;
-    const cut = (extra = []) => ({ op: 'multiply', base: 0, chains: [], masks: [...masks, ...extra] });
-    const along = dir == null ? [] : [mask({ source: 'position', field: { fn: 'along', params: { direction: { base: dir, chains: [] } } } })];
-    l.kind = 'cells';
-    l.params = { lines: cut(along), ...(dir == null ? { rings: cut() } : {}), ...(q.dots === false ? { brightness: cut() } : {}) };
-  };
-  const walk = (node) => {
-    if (Array.isArray(node)) node.forEach(walk);
-    else if (node && typeof node === 'object') {
-      if ('source' in node && 'delay' in node) { node.ripple ??= node.delay; delete node.delay; }
-      if (old && typeof node.source === 'string' && node.source === 'unlock:angle') node.source = 'unlock:rotation';
-      if (old && Array.isArray(node.needs)) node.needs = node.needs.map((u) => (u === 'angle' ? 'rotation' : u));
-      if (old && node.unlock === 'angle' && Object.keys(node).length === 1) node.unlock = 'rotation';
-      if (holes && node.kind === 'hole') holeToCells(node);
-      if (twice && typeof node.source === 'string' && node.source === 'unlock:rotation') node.source = 'unlock:angle';
-      if (twice && Array.isArray(node.needs)) node.needs = node.needs.map((u) => (u === 'rotation' ? 'angle' : u));
-      if (twice && node.unlock === 'rotation' && Object.keys(node).length === 1) node.unlock = 'angle';
-      Object.values(node).forEach(walk);
-    }
-  };
-  const old = (album.version ?? 1) < 2, holes = (album.version ?? 1) < 3, twice = (album.version ?? 1) < 4;
-  walk(album);
-  if (twice) album.version = 4;
-  return album;
-}
-
+// The file format is `version` 4 (2026-11-23). Older files were migrated by the editor until
+// 2026-12-08; none are left, so an old one is refused rather than read wrong.
+const ALBUM_VERSION = 4;
 // ---- boot ----
 
 async function boot() {
@@ -127,7 +87,8 @@ async function boot() {
   if (!/[?&]editor/.test(location.search)) { location.replace(`${location.pathname}?editor=${STAGE}`); return; } // the same path: /editor.html here, /editor on the site
   const text = await (await fetch('album.json', { cache: 'no-store' })).text();
   base = fingerprint(text);
-  album = migrate(JSON.parse(text));
+  album = JSON.parse(text);
+  if ((album.version ?? 1) < ALBUM_VERSION) { setStatus(`album.json is version ${album.version ?? 1}; this editor reads ${ALBUM_VERSION}`); throw new Error('old album'); }
   // The wasm, fresh: the glue fetches it by a fixed URL, which browsers were happy to serve
   // from cache next to a newer glue.
   await init(new URL(`./app/gender_bg.wasm?v=${Date.now()}`, location.href));
@@ -195,6 +156,9 @@ function push() {
   clearTimeout(pushTimer);
   pushTimer = setTimeout(() => send(wire()), 60);
 }
+
+// Every edit: remember for undo, make it, push it live and mark the file unsaved.
+const change = (fn, opts) => { snapshotForUndo(); fn(); commit({ silent: true, ...opts }); };
 
 // Every edit goes through here: remember for undo, push to the app, mark unsaved.
 function commit(opts = {}) {
@@ -329,7 +293,7 @@ function keys(e) {
 
 // ---- the loop: poll the app ----
 
-let lastBar = -1, lastPlayingScene = null, lastPlayingKey = '';
+let lastPlayingScene = null, lastPlayingKey = '';
 function loop() {
   try { st = JSON.parse(readState() || '{}'); } catch { st = {}; }
   const t = track();
@@ -980,26 +944,26 @@ const chainRefs = {}; // meter id → chain object, for the live meters
 function numberInput(obj, key, opts = {}) {
   return el('input', {
     type: 'number', value: obj[key] ?? 0, step: opts.step ?? 0.1, min: opts.min, max: opts.max,
-    onchange: (e) => { snapshotForUndo(); obj[key] = +e.target.value; commit({ silent: true, ...opts.commit }); },
+    onchange: (e) => { change(() => { obj[key] = +e.target.value; }, opts.commit); },
   });
 }
 
 function textInput(obj, key, opts = {}) {
   return el('input', {
     type: 'text', value: obj[key] ?? '',
-    onchange: (e) => { snapshotForUndo(); obj[key] = e.target.value; commit({ silent: true, ...opts.commit }); },
+    onchange: (e) => { change(() => { obj[key] = e.target.value; }, opts.commit); },
   });
 }
 
 function textArea(obj, key, opts = {}) {
   return el('textarea', {
     rows: 3, spellcheck: 'false',
-    onchange: (e) => { snapshotForUndo(); obj[key] = e.target.value; commit({ silent: true, ...opts.commit }); },
+    onchange: (e) => { change(() => { obj[key] = e.target.value; }, opts.commit); },
   }, obj[key] ?? '');
 }
 
 function selectInput(obj, key, options, opts = {}) {
-  const s = el('select', { onchange: (e) => { snapshotForUndo(); obj[key] = e.target.value; commit({ silent: true, ...opts.commit }); if (opts.then) opts.then(); } },
+  const s = el('select', { onchange: (e) => { change(() => { obj[key] = e.target.value; }, opts.commit); if (opts.then) opts.then(); } },
     ...options.map((o) => el('option', { value: typeof o === 'string' ? o : o.value }, typeof o === 'string' ? o : o.label)));
   s.value = obj[key] ?? '';
   return s;
@@ -1007,7 +971,7 @@ function selectInput(obj, key, options, opts = {}) {
 
 function checkInput(obj, key, label, opts = {}) {
   return el('label', {}, el('input', { type: 'checkbox', ...(obj[key] ? { checked: '' } : {}),
-    onchange: (e) => { snapshotForUndo(); obj[key] = e.target.checked; commit({ silent: true, ...opts.commit }); if (opts.then) opts.then(); } }), label);
+    onchange: (e) => { change(() => { obj[key] = e.target.checked; }, opts.commit); if (opts.then) opts.then(); } }), label);
 }
 
 function barsRow(obj, isScene) {
@@ -1059,7 +1023,7 @@ function renderInspector() {
       head(item.id, 'scene'),
       row('id', textInput(item, 'id', { commit: { inspector: true } }), el('span', { class: 'doc' }, 'what doors point at; renaming does not follow them')),
       barsRow(item, true),
-      row('loop from', el('input', { type: 'number', value: item.loop ?? item.bars[0], step: 1, min: 0, onchange: (e) => { snapshotForUndo(); item.loop = clamp(+e.target.value, item.bars[0], item.bars[1] - 1); commit({ silent: true, inspector: true }); } }),
+      row('loop from', el('input', { type: 'number', value: item.loop ?? item.bars[0], step: 1, min: 0, onchange: (e) => { change(() => { item.loop = clamp(+e.target.value, item.bars[0], item.bars[1] - 1); }, { inspector: true }); } }),
         el('span', { class: 'doc' }, 'the stretch plays once from its first bar, then from here to its end repeats until the player leaves')),
       row('', el('button', { onclick: () => seek(item.bars[0]) }, 'play from here'), el('button', { onclick: () => seek(item.loop ?? item.bars[0]) }, 'play the loop')),
       stagesEditor(item),
@@ -1080,7 +1044,7 @@ function renderInspector() {
 // A group: rename, stage, mute, move or duplicate its layers together.
 function groupInspector(g) {
   const s = scene();
-  const all = (fn) => { snapshotForUndo(); g.layers.forEach(fn); commit({ silent: true, inspector: true }); };
+  const all = (fn) => { change(() => { g.layers.forEach(fn); }, { inspector: true }); };
   const names = s.stages || [];
   const stages = new Set(g.layers.map((l) => l.stage || ''));
   const muted = g.layers.filter((l) => l.muted).length;
@@ -1156,7 +1120,7 @@ function stagesEditor(s) {
       if (v === '*') copyStage(s, k, s); else if (v) copyStage(s, k, findScene(v).scene);
     } }, el('option', { value: '' }, 'copy to…'), el('option', { value: '*' }, 'a copy here'), ...sceneOptions(s).map((g) => { for (const o of g.children) o.removeAttribute('selected'); return g; })),
     el('button', { class: 'link danger', onclick: () => remove(k) }, '×'))),
-    el('button', { class: 'link', onclick: () => { snapshotForUndo(); let n = s.stages.length; while (s.stages.includes('stage ' + n)) n++; s.stages.push('stage ' + n); commit({ silent: true, inspector: true }); } }, '+ stage'),
+    el('button', { class: 'link', onclick: () => { change(() => { let n = s.stages.length; while (s.stages.includes('stage ' + n)) n++; s.stages.push('stage ' + n); }, { inspector: true }); } }, '+ stage'),
     s.stages.length ? null : el('div', { class: 'stage-row' }, el('span', { class: 'lbl' }, 'delay unlocks'), delayInput(''), el('span', { class: 'doc' }, 'on entering the scene (it has no stages)')),
     el('div', { class: 'doc' }, 'the visual states of the stretch, in order; the player starts in the first. A hotspot\'s "stage" action moves to one at the next bar, the music unchanged; layers and hotspots with a stage show only in it. Delay unlocks: the stage lands as if nothing were unlocked and the unlocks play out over that many bars. Copy to: the stage\'s layers and hotspots (not the stageless ones) go to that scene as a new stage, hotspots with fresh ids that their text layers follow.'));
   return box;
@@ -1166,7 +1130,7 @@ function stageRow(item) {
   const s = scene();
   const names = s.stages || [];
   if (!names.length) return null;
-  return row('stage', el('select', { onchange: (e) => { snapshotForUndo(); if (e.target.value) item.stage = e.target.value; else delete item.stage; commit({ silent: true }); } },
+  return row('stage', el('select', { onchange: (e) => { change(() => { if (e.target.value) item.stage = e.target.value; else delete item.stage; }); } },
     el('option', { value: '' }, 'every stage'), ...names.map((n) => el('option', { value: n, ...(item.stage === n ? { selected: '' } : {}) }, n))));
 }
 
@@ -1188,15 +1152,14 @@ function layerInspector(l) {
   return [
     row('name', textInput(l, 'name')),
     row('group', el('input', { type: 'text', value: l.group || '', placeholder: 'none', list: 'group-names', onchange: (e) => {
-      snapshotForUndo(); const name = e.target.value.trim(); if (name) l.group = name; else delete l.group; commit({ silent: true, inspector: true });
+      change(() => { const name = e.target.value.trim(); if (name) l.group = name; else delete l.group; }, { inspector: true });
     } }), groups, el('span', { class: 'doc' }, 'layers that make one thing together: name a group, and the list folds them, the group can be staged, muted, moved and duplicated as one')),
     row('kind', selectInput(l, 'kind', kinds, { commit: { inspector: true }, then: () => { l.params = defaultParams(l.kind); commit({ silent: true, inspector: true }); } }),
       el('span', { class: 'doc' }, spec.doc)),
     stageRow(l),
     barsRow(l),
     moveRow(),
-    row('needs', ...UNLOCKS.map((u) => el('label', {}, el('input', { type: 'checkbox', ...((l.needs || []).includes(u) ? { checked: '' } : {}), onchange: (e) => {
-      snapshotForUndo(); l.needs = UNLOCKS.filter((v) => (v === u ? e.target.checked : (l.needs || []).includes(v))); if (!l.needs.length) delete l.needs; commit({ silent: true }); } }), u))),
+    checks('needs', UNLOCKS.map((u) => [u, u]), l, 'needs'),
     row('', checkInput(l, 'muted', 'muted'), el('button', { class: 'small', onclick: () => savePreset(l), title: 'keep a copy in the presets list, to drop into any scene' }, 'save as preset')),
     spec.rows
       ? rowsEditor(l)
@@ -1241,7 +1204,7 @@ function rowEditor(l, spec) {
     turns ? checkInput(p, 'alternate', 'alternate') : null,
     toggle, motionTag, maskToggle,
     el('span', { class: 'readout mono', 'data-probe': l.id + '|' + spec.name, 'data-set-unlock': spec.set?.unlock ?? '', 'data-rest': spec.set?.rest ?? '', title: 'what this row is worth at the probe cell right now: its value, and how much of it its masks let land' }, '—'),
-    el('button', { class: 'link danger', title: 'take the row out of this layer', onclick: () => { snapshotForUndo(); delete l.params[spec.name]; commit({ silent: true, inspector: true }); } }, '×'),
+    el('button', { class: 'link danger', title: 'take the row out of this layer', onclick: () => { change(() => { delete l.params[spec.name]; }, { inspector: true }); } }, '×'),
     el('span', { class: 'doc', title: spec.doc }, spec.doc)), chainsBox, masksBox);
 }
 
@@ -1396,10 +1359,19 @@ function menuPanel(root, items, value, onpick, x, y, yUp, depth) {
   return panel;
 }
 
+// A row of checkboxes editing a list of names on `obj[key]` (kept in the options' order; the
+// key is dropped when the list empties unless `keep`). options: [value, label] pairs.
+function checks(name, options, obj, key, doc = null, keep = false) {
+  const has = (v) => (obj[key] || []).includes(v);
+  return row(name, ...options.map(([v, label]) => el('label', {}, el('input', { type: 'checkbox', ...(has(v) ? { checked: '' } : {}), onchange: (e) => {
+    change(() => { obj[key] = options.map(([w]) => w).filter((w) => (w === v ? e.target.checked : has(w))); if (!obj[key].length && !keep) delete obj[key]; });
+  } }), label)), doc ? el('span', { class: 'doc' }, doc) : null);
+}
+
 function chainRow(list, c, k, rerender, probePart = null, isMask = false) {
   const id = uid('m');
   chainRefs[id] = c;
-  const num = (key, step) => el('input', { type: 'number', value: c[key] ?? (key === 'every' ? 1 : 0), step, onchange: (e) => { snapshotForUndo(); c[key] = +e.target.value; commit({ silent: true }); } });
+  const num = (key, step) => el('input', { type: 'number', value: c[key] ?? (key === 'every' ? 1 : 0), step, onchange: (e) => { change(() => { c[key] = +e.target.value; }); } });
   // the source: a plain one, or a position field (then its parameters follow, each a param of its own)
   const field = c.source === 'position' && c.field ? c.field : null;
   const current = field ? 'field:' + field.fn : c.source;
@@ -1416,12 +1388,12 @@ function chainRow(list, c, k, rerender, probePart = null, isMask = false) {
   });
   const fieldBox = field ? fieldParams(field) : null;
   return el('div', { class: 'chain-and-field' }, el('div', { class: 'chain' + (c.on ? '' : ' off') },
-    el('label', {}, el('input', { type: 'checkbox', ...(c.on ? { checked: '' } : {}), title: 'on', onchange: (e) => { snapshotForUndo(); c.on = e.target.checked; commit({ silent: true }); rerender(); } })),
+    el('label', {}, el('input', { type: 'checkbox', ...(c.on ? { checked: '' } : {}), title: 'on', onchange: (e) => { change(() => { c.on = e.target.checked; }); rerender(); } })),
     // a mask multiplies (lets the row's change through by this much) or adds its share on top
     isMask ? el('button', { class: 'link mode', title: c.add
       ? '+ : adds its share (depth × level) to what the × masks let through — distance + pulse lands where either says; a + pulse alone lights only on the pulse. click for ×'
       : '× : lets the change of the row through by this much, multiplied with the other masks — distance × pulse lands only where both say. click for +',
-      onclick: () => { snapshotForUndo(); c.add = !c.add; commit({ silent: true }); rerender(); } }, c.add ? '+' : '×') : null,
+      onclick: () => { change(() => { c.add = !c.add; }); rerender(); } }, c.add ? '+' : '×') : null,
     source,
     el('div', { class: 'meter', 'data-chain': id, title: 'what it adds right now' }, el('i')),
     probePart ? el('span', { class: 'readout mono', 'data-probe-part': probePart, 'data-chain-ref': id, title: 'at the probe cell right now: what this adds (a sidechain) or lets through (a mask)' }, '—') : null,
@@ -1432,8 +1404,8 @@ function chainRow(list, c, k, rerender, probePart = null, isMask = false) {
     el('span', { class: 'lbl', title: 'the smooth step raised to this power: 1 as it is, 2 late, 0.5 early — 0 is a straight ramp instead (no smoothing)' }, 'curve'), num('curve', 0.1),
     el('span', { class: 'lbl', title: 'beat and bar (and their phases) on a cycle of this many beats (bars), counted from the downbeat and on across bars: 2 every other beat, 3 a three against the four, 0.5 twice a beat; the phase runs 0..1 over the cycle' }, 'every'), num('every', 1),
     el('span', { class: 'lbl', title: 'which of them: every 2, offset 1 is the off-beats' }, 'offset'), num('offset', 1),
-    el('label', {}, el('input', { type: 'checkbox', ...(c.invert ? { checked: '' } : {}), onchange: (e) => { snapshotForUndo(); c.invert = e.target.checked; commit({ silent: true }); } }), 'invert'),
-    el('button', { class: 'link danger', onclick: () => { snapshotForUndo(); list.splice(k, 1); commit({ silent: true }); rerender(); } }, '×')), fieldBox);
+    el('label', {}, el('input', { type: 'checkbox', ...(c.invert ? { checked: '' } : {}), onchange: (e) => { change(() => { c.invert = e.target.checked; }); } }), 'invert'),
+    el('button', { class: 'link danger', onclick: () => { change(() => { list.splice(k, 1); }); rerender(); } }, '×')), fieldBox);
 }
 
 // A position field's parameters: each a param (a base and its own sidechains), at the library's default until set.
@@ -1502,7 +1474,7 @@ function hotspotInspector(h) {
       else if (kind === 'unlock') body = selectInput(a, 'unlock', UNLOCKS);
       else if (kind === 'stage') body = el('span', {}, selectInput(a, 'stage', scene().stages || []), el('span', { class: 'doc' }, ' of this scene, at the next bar; the music goes on'));
       else body = el('span', {}, selectInput(a.via, 0, allSceneIds()), ' after bars ', numberInput(a.via[1], 0, { step: 1 }), '–', numberInput(a.via[1], 1, { step: 1 }), el('span', { class: 'doc' }, ' of this track, played once'));
-      return el('div', { class: 'action' }, kindSel, body, el('button', { class: 'link danger', onclick: () => { snapshotForUndo(); h.then.splice(k, 1); commit({ silent: true }); renderActions(); } }, '×'));
+      return el('div', { class: 'action' }, kindSel, body, el('button', { class: 'link danger', onclick: () => { change(() => { h.then.splice(k, 1); }); renderActions(); } }, '×'));
     }), el('button', { class: 'link', onclick: () => { snapshotForUndo(); h.then.push({ go: allSceneIds()[0] || '' }); commit({ silent: true }); renderActions(); } }, '+ action'));
   };
   renderActions();
@@ -1514,13 +1486,8 @@ function hotspotInspector(h) {
     moveRow(),
     row('cells', el('span', {}, describeRegion(regionOf())), el('span', { class: 'doc' }, 'paint or drag them on the grid; outline traces the rectangle round them')),
     onRow, dragRow,
-    row('needs', ...UNLOCKS.map((u) => el('label', {}, el('input', { type: 'checkbox', ...(h.needs.includes(u) ? { checked: '' } : {}), onchange: (e) => {
-      snapshotForUndo(); h.needs = UNLOCKS.filter((v) => (v === u ? e.target.checked : h.needs.includes(v))); commit({ silent: true });
-    } }), u)), el('span', { class: 'doc' }, 'invisible and inert until the player has these')),
-    row('after', ...scene().hotspots.filter((o) => o !== h).map((o) => el('label', {}, el('input', { type: 'checkbox', ...((h.after || []).includes(o.id) ? { checked: '' } : {}), onchange: (e) => {
-      snapshotForUndo(); h.after = scene().hotspots.filter((x) => x !== h && (x === o ? e.target.checked : (h.after || []).includes(x.id))).map((x) => x.id); if (!h.after.length) delete h.after; commit({ silent: true });
-    } }), o.name || o.id)),
-      el('span', { class: 'doc' }, 'shows once these are done, this visit of the scene')),
+    checks('needs', UNLOCKS.map((u) => [u, u]), h, 'needs', 'invisible and inert until the player has these', true),
+    checks('after', scene().hotspots.filter((o) => o !== h).map((o) => [o.id, o.name || o.id]), h, 'after', 'shows once these are done, this visit of the scene'),
     // a live switch on the running engine, not saved: this hotspot's done state
     row('done now', el('label', { title: 'tick: as if the player had just drawn or tapped it — its then happens, done:<it> starts its wave, hotspots after it show; untick: not done after all. Live in the engine, nothing saved' },
       el('input', { type: 'checkbox', 'data-done': scene().hotspots.indexOf(h), ...((st.done || [])[scene().hotspots.indexOf(h)] ? { checked: '' } : {}), onchange: (e) => { send(JSON.stringify(e.target.checked ? { done: scene().hotspots.indexOf(h) } : { undone: scene().hotspots.indexOf(h) })); e.target.blur(); } }), 'done'),
@@ -1607,7 +1574,7 @@ function baseInput(l, p, spec) {
     return el('span', { class: 'painted' },
       el('span', { class: 'mono dim', title: 'this row\'s base is painted cell by cell on the region grid; unpainted cells are left as the layers before leave them' }, `${n} painted · ${k} value${k === 1 ? '' : 's'}`),
       el('button', { class: 'small' + (on ? ' on' : ''), title: 'paint this row\'s base on the region grid: a value per cell', onclick: () => { paint = on ? null : { layer: l.id, row: spec.name, glyph: Object.keys(g.legend)[0] ?? '.', block: null, select: null }; renderInspector(); renderGrid(); } }, on ? 'painting' : 'paint'),
-      el('button', { class: 'link', title: 'back to one number for every cell: the value painted most', onclick: () => { snapshotForUndo(); p.base = commonest(g); if (on) paint = null; commit({ silent: true, inspector: true }); } }, 'flatten'));
+      el('button', { class: 'link', title: 'back to one number for every cell: the value painted most', onclick: () => { change(() => { p.base = commonest(g); if (on) paint = null; }, { inspector: true }); } }, 'flatten'));
   }
   return el('span', { class: 'painted' }, numberInput(p, 'base', { step: spec.step }),
     el('button', { class: 'link', title: 'paint this row\'s base cell by cell instead of one number, so the pattern lives in this one layer', onclick: () => {
@@ -1753,7 +1720,6 @@ function regionOf() {
   if (!sel) return null;
   const item = selected();
   if (sel.type !== 'layer' && sel.type !== 'hotspot') return null;
-  if (item.rect) { item.region = { rect: item.rect, ...(item.region || {}) }; delete item.rect; } // the old hotspot form
   return item.region ??= {};
 }
 
@@ -1913,7 +1879,7 @@ function renderGrid() {
 
 function stepInput(r, key) {
   const v = r[key] ?? [1, 0];
-  return el('span', {}, el('input', { type: 'number', value: v[0], step: 1, min: 1, onchange: (e) => { snapshotForUndo(); const n = +e.target.value; if (n <= 1) delete r[key]; else r[key] = [n, (r[key] ?? [1, 0])[1]]; commit({ silent: true, lists: false, timeline: false }); } }),
+  return el('span', {}, el('input', { type: 'number', value: v[0], step: 1, min: 1, onchange: (e) => { change(() => { const n = +e.target.value; if (n <= 1) delete r[key]; else r[key] = [n, (r[key] ?? [1, 0])[1]]; }, { lists: false, timeline: false }); } }),
     ' from ', el('input', { type: 'number', value: v[1], step: 1, min: 0, onchange: (e) => { snapshotForUndo(); if (r[key]) { r[key][1] = +e.target.value; commit({ silent: true, lists: false, timeline: false }); } } }));
 }
 

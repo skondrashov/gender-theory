@@ -139,16 +139,6 @@ impl Region {
 			.unwrap_or(area(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT))
 	}
 
-	/// Nothing given: the whole grid.
-	pub fn is_unset(&self) -> bool {
-		self.rect.is_none()
-			&& self.map.is_none()
-			&& self.rows.is_none()
-			&& self.cols.is_none()
-			&& self.checker.is_none()
-			&& !self.perimeter
-	}
-
 	/// The tight rectangle round the cells it contains; empty (0, 0, 0, 0) if none.
 	pub fn bounds(&self) -> Area {
 		let mut bounds: Option<Area> = None;
@@ -245,8 +235,6 @@ pub struct HotspotData {
 	pub bars: Option<[usize; 2]>,
 	/// Its cells, like a layer's. The outline gesture traces the rectangle round them.
 	pub region: Region,
-	/// The old form: just a rectangle. Read when `region` is unset.
-	pub rect: Option<[usize; 4]>,
 	pub needs: Vec<String>,
 	pub on: OnData,
 	pub then: Vec<ActionData>,
@@ -262,7 +250,6 @@ impl Default for HotspotData {
 			name: String::new(),
 			bars: None,
 			region: Region::default(),
-			rect: None,
 			needs: vec![],
 			on: OnData::Name("tap".into()),
 			then: vec![],
@@ -363,7 +350,6 @@ pub struct Sidechain {
 	/// cell's distance (0 centre .. 1 corner), in cycles of the source. For beat, bar, pulse,
 	/// span, transition — the sources that are a phase. (Was `delay` until 2026-11-21 — the
 	/// owner: "setting the delay makes the cells desync from each other" — still read.)
-	#[serde(alias = "delay")]
 	pub ripple: f32,
 	/// For beat, bar and their phases: a cycle is `every` beats (bars), counted from the
 	/// downbeat and on across bars — 2 every other beat, 3 a three against the four, 0.5
@@ -1566,14 +1552,7 @@ pub fn install(json: &str) -> Result<usize, String> {
 				let tag = hotspots.len() as u8;
 				let wanted = scene.hotspots.iter().any(|other| other.after.iter().any(|id| id == &hotspot.id))
 					|| done_sources.contains(&format!("\"done:{}\"", hotspot.id));
-				let region: &'static Region = leak(if hotspot.region.is_unset() {
-					Region {
-						rect: hotspot.rect,
-						..Default::default()
-					}
-				} else {
-					hotspot.region.clone()
-				});
+				let region: &'static Region = leak(hotspot.region.clone());
 				let inside: &'static (dyn Fn(usize, usize) -> bool + Sync) =
 					leak(move |i: usize, j: usize| region.contains(i, j));
 				// each cell's distance to the hotspot's nearest cell, for the wave a done hotspot sends
@@ -1767,6 +1746,8 @@ fn render(
 			angle: cell[ROW_ANGLE],
 			..for_layer(rt)
 		};
+		// a kind's own brightness: through the glow gate, the layer's crossfade, plus the walk's
+		let lit = |p: &Param| p.value_gated(&signals, glow) * need + hot_brightness;
 		match &rt.kind {
 			Kind::Cells(cells) => {
 				covered = true;
@@ -1823,7 +1804,7 @@ fn render(
 				let run_len = last + 1 - head * run;
 				let front = snake.progress.value(&signals).clamp(0.0, 1.0) * run_len as f32;
 				let color = snake.color.value(&signals);
-				let dots = snake.dots.value_gated(&signals, glow) * need + hot_brightness;
+				let dots = lit(&snake.dots);
 				dot(draw, model, x, y, paint(model, dots, color));
 				if k < last || snake.tail {
 					// the segment's far end: the next cell, or for the last cell with a tail, one
@@ -1850,7 +1831,7 @@ fn render(
 						// from this dot towards the next, anchored there
 						let (sx, sy, dx, dy) = if arrive { (x, y, qx - x, qy - y) } else { (qx, qy, x - qx, y - qy) };
 						let angle = dy.atan2(dx) + snake.spin.to_radians() * (1.0 - fill);
-						let brightness = snake.brightness.value_gated(&signals, glow) * need + hot_brightness;
+						let brightness = lit(&snake.brightness);
 						stroke(draw, model, sx, sy, angle, fill * unit, paint(model, brightness, color));
 					}
 				}
@@ -1872,7 +1853,7 @@ fn render(
 				if cell.index >= shown {
 					continue;
 				}
-				let brightness = text.brightness.value_gated(&signals, glow) * need + hot_brightness;
+				let brightness = lit(&text.brightness);
 				if brightness <= 0.001 {
 					continue;
 				}
@@ -1892,7 +1873,7 @@ fn render(
 				);
 				let pull = orbits.pull.value(&signals).clamp(0.0, 1.0);
 				let (ex, ey) = (x1 + (x2 - x1) * pull, y1 + (y2 - y1) * pull);
-				let brightness = orbits.brightness.value_gated(&signals, glow) * need + hot_brightness;
+				let brightness = lit(&orbits.brightness);
 				let color = orbits.color.value(&signals);
 				dot(draw, model, x, y, paint(model, 0.9, 0.0));
 				dot(draw, model, x1, y1, paint(model, 0.5, 0.0));

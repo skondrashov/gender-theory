@@ -1,9 +1,8 @@
-# You must change these to your own details.
 [package]
 name = "gender-theory-server"
-description = "template repository to run nannou app both in native app and web browser."
+description = "gender-theory's dev server: static/ and the built wasm on 127.0.0.1:8080"
 version = "0.0.1"
-authors = ["You <you@example.com>"]
+authors = ["Sasha Kondrashov"]
 categories = ["wasm"]
 readme = "README.md"
 edition = "2021"

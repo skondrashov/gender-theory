@@ -252,10 +252,6 @@ impl Model {
 		}
 	}
 
-	pub fn current_scene(&self) -> &'static Scene {
-		self.scene
-	}
-
 	/// The scene being rendered: the one we're on, or the one being morphed into.
 	fn viewed(&self) -> &'static Scene {
 		self.preview.get().unwrap_or(self.scene)
@@ -291,10 +287,6 @@ impl Model {
 
 	pub fn has(&self, unlock: Unlock) -> bool {
 		self.unlocks.has(unlock)
-	}
-
-	pub fn unlocks(&self) -> Unlocks {
-		self.unlocks
 	}
 
 	/// How far an unlock has come in: 0 without it, easing up to 1 over `REVEAL` seconds

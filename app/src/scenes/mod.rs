@@ -811,44 +811,20 @@ pub enum Subdivision {
 pub enum Regions {
 	/// `cols × rows` equal rectangles in reading order (left→right, top→bottom).
 	Grid { cols: usize, rows: usize },
-	/// Hand-drawn: `CANVAS_HEIGHT` rows of `CANVAS_WIDTH` characters, top row first,
-	/// whitespace ignored. `0`–`9` then `a`–`z` give the region order; `.` is no region.
-	Map(&'static str),
-	/// Anything: cell → region index (must be `< len`), or `None` for no region.
-	Cells {
-		len: usize,
-		of: &'static dyn Fn(usize, usize) -> Option<usize>,
-	},
 }
 
 impl Regions {
 	pub fn len(&self) -> usize {
-		match self {
-			Regions::Grid { cols, rows } => cols * rows,
-			Regions::Map(map) => map
-				.chars()
-				.filter_map(map_index)
-				.max()
-				.map_or(0, |max| max + 1),
-			Regions::Cells { len, .. } => *len,
-		}
+		let Regions::Grid { cols, rows } = self;
+		cols * rows
 	}
 
 	/// Which region cell `(i, j)` belongs to.
 	pub fn of(&self, i: usize, j: usize) -> Option<usize> {
 		// j counts up from the bottom of the canvas; regions are described top-down.
 		let row_from_top = CANVAS_HEIGHT - 1 - j;
-		match self {
-			Regions::Grid { cols, rows } => {
-				Some((row_from_top * rows / CANVAS_HEIGHT) * cols + i * cols / CANVAS_WIDTH)
-			}
-			Regions::Map(map) => map
-				.chars()
-				.filter(|c| !c.is_whitespace())
-				.nth(row_from_top * CANVAS_WIDTH + i)
-				.and_then(map_index),
-			Regions::Cells { of, .. } => of(i, j),
-		}
+		let Regions::Grid { cols, rows } = self;
+		Some((row_from_top * rows / CANVAS_HEIGHT) * cols + i * cols / CANVAS_WIDTH)
 	}
 
 	/// The region that is current at tick `step` (wraps around).
@@ -862,10 +838,3 @@ impl Regions {
 	}
 }
 
-fn map_index(c: char) -> Option<usize> {
-	match c {
-		'0'..='9' => Some(c as usize - '0' as usize),
-		'a'..='z' => Some(10 + c as usize - 'a' as usize),
-		_ => None,
-	}
-}
