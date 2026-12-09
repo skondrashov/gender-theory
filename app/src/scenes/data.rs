@@ -517,6 +517,8 @@ pub struct Signals<'a> {
 	pub time: f32,
 	/// Where the music is in the track, in bars (fractional), for things that step with it.
 	pub bars: f32,
+	/// Beats played since the stretch began — doesn't wrap with the loop (`Model::beats_played`).
+	pub played: f32,
 	/// The bar's phase and the beat's, 0..1, for delaying.
 	pub whole: f32,
 	pub quarter: f32,
@@ -590,7 +592,7 @@ impl Signals<'_> {
 			return 0.0;
 		};
 		let per = per.max(1e-3);
-		let beats = (self.bars - from) * 4.0;
+		let beats = self.played - from;
 		let d = self.dists.get(tag as usize).map_or(f32::MAX, |table| table[self.i * CANVAS_HEIGHT + self.j]);
 		((beats - d * per) / per).clamp(0.0, 1.0)
 	}
@@ -1678,6 +1680,7 @@ fn render(
 		angle: 0.0,
 		time,
 		bars: bar,
+		played: model.beats_played(),
 		whole,
 		quarter,
 	};

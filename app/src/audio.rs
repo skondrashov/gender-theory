@@ -249,6 +249,13 @@ impl Audio {
 		Some(((self.now() - section.start) / section.bar).rem_euclid(1.0))
 	}
 
+	/// Bars played since the stretch began (fractional), never wrapping — a clock for things
+	/// that must outlive a loop of the stretch (a done hotspot's wave).
+	pub fn played(&self) -> Option<f64> {
+		let section = self.current.as_ref()?;
+		Some((section.lead + (self.now() - section.start).max(0.0)) / section.bar)
+	}
+
 	/// Where on its track what's playing is, in bars (fractional): the section's first bar
 	/// plus how far into it, wrapped if it loops.
 	pub fn bar(&self) -> Option<f64> {

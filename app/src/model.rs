@@ -102,8 +102,9 @@ pub struct Model {
 	unlocks: Unlocks,
 	/// When each unlock was granted (app time), for easing it in. `-inf` = always had it.
 	revealed: [f32; Unlock::COUNT],
-	/// Per hotspot of the scene (by tag): the bar its gesture was completed on this visit — on
-	/// the beat after it — for `done:<id>` waves and `after`. Cleared on entering a scene.
+	/// Per hotspot of the scene (by tag): when its gesture was completed this visit, in beats
+	/// played (`beats_played`, which doesn't wrap with the loop) — the beat after it — for
+	/// `done:<id>` waves and `after`. Cleared on entering a scene.
 	done: Vec<Option<f32>>,
 	/// App time, as of the last update.
 	time: f32,
@@ -318,6 +319,12 @@ impl Model {
 		self.audio
 			.bar()
 			.map_or(self.scene.bars.start as f32, |bar| bar as f32)
+	}
+
+	/// Beats played since the stretch began: a clock that doesn't wrap with the loop (the
+	/// done hotspots' timestamps and waves live on it). 0 while nothing plays.
+	pub fn beats_played(&self) -> f32 {
+		self.audio.played().map_or(0.0, |bars| bars as f32 * 4.0)
 	}
 
 	/// The album's frequency bands as of this frame (see `data::Band`).
@@ -580,7 +587,7 @@ impl Model {
 	/// A hotspot's gesture is complete: note it (on the next beat, so what follows is on the
 	/// beat) and do what it says.
 	fn complete(&mut self, hotspot: &'static Hotspot) {
-		let next_beat = ((self.bar() * 4.0).floor() + 1.0) / 4.0;
+		let next_beat = self.beats_played().floor() + 1.0;
 		if let Some(slot) = self.done.get_mut(hotspot.tag as usize) {
 			if slot.is_none() {
 				*slot = Some(next_beat);
